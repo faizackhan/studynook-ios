@@ -11,7 +11,10 @@ import SwiftUI
 struct StudyNookApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            // ContentView()
+            // TestView()
+            AuthView()
         }
     }
 }
+

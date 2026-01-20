@@ -1,20 +1,14 @@
-//
-//  AuthViewModel.swift
-//  StudyNook
-//
-//  Created by Faiza Khan on 2026-01-19.
-//
-
-
+import Foundation
 import Supabase
+import Combine
 
 @MainActor
 final class AuthViewModel: ObservableObject {
-    @Published var email = ""
-    @Published var password = ""
+    @Published var email: String = ""
+    @Published var password: String = ""
     @Published var error: String?
-    @Published var isSignedIn = false
-    @Published var isLoading = false
+    @Published var isSignedIn: Bool = false
+    @Published var isLoading: Bool = false
 
     private let client = SupabaseService.shared.client
 
@@ -22,8 +16,10 @@ final class AuthViewModel: ObservableObject {
         error = nil
         isLoading = true
         defer { isLoading = false }
+
         do {
             _ = try await client.auth.signUp(email: email, password: password)
+            // If email confirmation is ON, user may still need to confirm before sign-in works
         } catch {
             self.error = error.localizedDescription
         }
@@ -32,3 +28,23 @@ final class AuthViewModel: ObservableObject {
     func signIn() async {
         error = nil
         isLoading = true
+        defer { isLoading = false }
+
+        do {
+            _ = try await client.auth.signIn(email: email, password: password)
+            isSignedIn = true
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+
+    func signOut() async {
+        error = nil
+        do {
+            try await client.auth.signOut()
+            isSignedIn = false
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+}
