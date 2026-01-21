@@ -13,7 +13,9 @@ struct StudyNookApp: App {
         WindowGroup {
             // ContentView()
             // TestView()
-            AuthView()
+            // AuthView()
+            // WelcomeView()
+            RootView()
         }
     }
 }

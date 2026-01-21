@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		2B2549672F1F382E0073AFEF /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 2B2549662F1F382E0073AFEF /* Supabase */; };
+		2B2549912F2075860073AFEF /* YuseiMagic-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2B2549902F2075860073AFEF /* YuseiMagic-Regular.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -28,6 +29,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		2B2549902F2075860073AFEF /* YuseiMagic-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "YuseiMagic-Regular.ttf"; sourceTree = "<group>"; };
 		2BD385DB2F1F2F0500241539 /* StudyNook.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StudyNook.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2BD385E82F1F2F0500241539 /* StudyNookTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StudyNookTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2BD385F22F1F2F0500241539 /* StudyNookUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StudyNookUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -105,6 +107,7 @@
 				2BD385F52F1F2F0500241539 /* StudyNookUITests */,
 				2B2549652F1F382E0073AFEF /* Frameworks */,
 				2BD385DC2F1F2F0500241539 /* Products */,
+				2B2549902F2075860073AFEF /* YuseiMagic-Regular.ttf */,
 			);
 			sourceTree = "<group>";
 		};
@@ -242,6 +245,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2B2549912F2075860073AFEF /* YuseiMagic-Regular.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

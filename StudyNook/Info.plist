@@ -6,5 +6,9 @@
 	<string>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im11ZHhheGF6aHR2YmZ1eGt4cHpoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg4MzM0MzUsImV4cCI6MjA4NDQwOTQzNX0.R4bZ59-fc03CpXST_uhxLK7SDg8zdnsYq6FyQpTfAno</string>
 	<key>SUPABASE_URL</key>
 	<string>https://mudxaxazhtvbfuxkxpzh.supabase.co</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>YuseiMagic-Regular.ttf</string>
+	</array>
 </dict>
 </plist>

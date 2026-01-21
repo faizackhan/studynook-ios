@@ -1,31 +1,36 @@
+//
+//  WelcomeView.swift
+//  StudyNook
+//
+//  Created by Faiza Khan on 2026-01-20.
+//
+
+
 import SwiftUI
 
 struct WelcomeView: View {
+    @ObservedObject var vm: AuthViewModel
+
     var body: some View {
         VStack {
             Spacer()
 
-            Image("studynook_logo")
+            Image("studynook_Logo")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 140, height: 140)
-
-            Text("STUDYNOOK")
-                .font(.title)
-                .fontWeight(.semibold)
-                .padding(.top, 8)
+                .frame(width: 360, height: 360)
 
             Spacer()
 
-            Button(action: {
-                // later → navigate to Sign Up
-            }) {
+            NavigationLink {
+                SignUpView(vm: vm)
+            } label: {
                 Text("Get Started")
-                    .font(.headline)
+                    .font(.custom("YuseiMagic-Regular", size: 24))
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)
                     .padding()
-                    .background(Color(red: 0.35, green: 0.0, blue: 0.0)) // dark red
+                    .background(Color(red: 0.35, green: 0.0, blue: 0.0))
                     .cornerRadius(30)
             }
             .padding(.horizontal)
@@ -34,8 +39,8 @@ struct WelcomeView: View {
                 Text("Already have an account?")
                     .foregroundColor(.gray)
 
-                Button("Sign In") {
-                    // later → navigate to Sign In
+                NavigationLink("Sign In") {
+                    SignInView(vm: vm)
                 }
                 .fontWeight(.semibold)
             }
@@ -45,6 +50,5 @@ struct WelcomeView: View {
             Spacer(minLength: 30)
         }
         .padding()
-        .background(Color.white)
     }
 }
