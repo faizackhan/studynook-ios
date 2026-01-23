@@ -3,8 +3,7 @@
 //  StudyNook
 //
 //  Created by Faiza Khan on 2026-01-19.
-//
-
+// 
 import SwiftUI
 
 @main

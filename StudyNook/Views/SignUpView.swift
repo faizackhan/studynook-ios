@@ -9,12 +9,14 @@ import SwiftUI
 
 struct SignUpView: View {
     @ObservedObject var vm: AuthViewModel
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var showSuccess = false
 
     var body: some View {
         VStack(spacing: 16) {
             Text("Create Account")
-                .font(.custom("YuseiMagic-Regular", size: 24))
-                .bold()
+                .font(.custom("YuseiMagic-Regular", size: 28))
                 .foregroundColor(Color("BrandPrimary"))
 
             TextField("Email", text: $vm.email)
@@ -26,29 +28,39 @@ struct SignUpView: View {
                 .textFieldStyle(.roundedBorder)
 
             if let error = vm.error {
-                Text(error).foregroundColor(.red).font(.footnote)
+                Text(error)
+                    .foregroundColor(.red)
+                    .font(.footnote)
             }
 
             Button {
-                Task { await vm.signUp() }
+                Task {
+                    await vm.signUp()
+                    if vm.error == nil { showSuccess = true }
+                }
             } label: {
-                Text(vm.isLoading ? "Signing up..." : "Sign Up")
+                Text(vm.isLoading ? "Creating..." : "Sign Up")
+                    .font(.custom("YuseiMagic-Regular", size: 22))
+                    .foregroundColor(.white)
                     .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(Color("BrandPrimary"))
+                    .cornerRadius(16)
             }
-            .buttonStyle(.borderedProminent)
             .disabled(vm.isLoading)
-            
-            Text("Sign In Instead?")
-                .font(.custom("YuseiMagic-Regular", size: 8))
-                .bold()
-                .foregroundColor(.secondary)
-            
 
-            Text("If email confirmation is on, check your inbox before signing in.")
+            if showSuccess {
+                Text("✅ Account created! Check your email to confirm, then sign in.")
+                    .font(.footnote)
+                    .foregroundColor(.secondary)
+                    .multilineTextAlignment(.center)
+
+                Button("Back to Sign In") {
+                    dismiss()
+                }
                 .font(.footnote)
-                .foregroundColor(.secondary)
-                .multilineTextAlignment(.center)
-                .padding(.top, 8)
+                .fontWeight(.semibold)
+            }
 
             Spacer()
         }
